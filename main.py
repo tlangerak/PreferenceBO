@@ -258,14 +258,14 @@ if __name__ == "__main__":
     # SETTING 3: Gaussian prior in raw units: prefer x1 near 0.0 (centre of [-2, 2])
     all_results.append(run_bo(
         priors=[space.gaussian("x1", mean=0.0, std=0.6)],
-        label="gaussian x1 μ=0.0",
+        label="gaussian x1 mu=0.0",
     ))
 
     # SETTING 4: online update in raw units — start broad, tighten after iteration 5
     def tighten_after_5(it, train_x, train_y):
         if it == 5:
             print("  [online] tightening x0 prior to [-0.4, 0.4]")
-            return [space.soft_bound("x0", low=-0.4, high=0.4, sharpness=30.0)]
+            return [space.soft_bound("x0", low=-0.4, high=0.4, sharpness=200.0)]
         return None  # keep current priors
 
     all_results.append(run_bo(
