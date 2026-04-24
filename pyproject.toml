@@ -10,4 +10,5 @@ dependencies = [
     "gpytorch>=1.12",
     "numpy>=1.26",
     "pandas>=2.2",
+    "matplotlib>=3.10.9",
 ]
